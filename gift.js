@@ -1,4 +1,4 @@
-import { setupStudio, framingOffset } from "./gift/camera.js?v=locales";
+import { setupStudio, framingOffset } from "./gift/camera.js?v=black-week";
 import { prepareCopy } from "./motion-copy.js?v=locales";
 
 export function setupGiftDescent(download, gift, slides, runway, windowFlight, ease, cameraTravel) {

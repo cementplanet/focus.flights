@@ -1,4 +1,4 @@
-import { setupGiftDescent } from "./gift.js?v=locales";
+import { setupGiftDescent } from "./gift.js?v=black-week";
 import { setupWindowFlight } from "./window-flight.js?v=sky-meteor";
 import { setupPortholeSky } from "./porthole/sky.js?v=compact-noise";
 import { setupWindowShade } from "./porthole/shade.js?v=locales";

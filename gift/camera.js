@@ -1,5 +1,5 @@
 import { getHardwareContext } from "../hardware-gl.js";
-import { prepareInvitation } from "./invitation.js?v=hidden-black-week";
+import { prepareInvitation } from "./invitation.js?v=black-week";
 
 const project = `
   uniform vec3 eye, right, up, forward;
