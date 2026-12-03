@@ -26,14 +26,15 @@ def render_home(source, language, copy):
         lambda match: f'{match[1]}="{escape(copy[match[3]], quote=True) if copy else match[2]}"',
         html,
     )
-    html = html.replace(' lang="en"', f' lang="{language}"')
-    html = html.replace(
-        'rel="canonical" href="https://focusflight.club/"',
-        f'rel="canonical" href="https://focusflight.club/{language}/"',
-    )
     html = SITE_NAME.sub("", html)
-    html = html.replace('  <script src="/locales/preference.js"></script>\n', "")
     if copy:
+        page_url = f"https://focusflight.club/{language}/"
+        html = html.replace(
+            'rel="canonical" href="https://focusflight.club/"', f'rel="canonical" href="{page_url}"'
+        ).replace(
+            'property="og:url" content="https://focusflight.club/"', f'property="og:url" content="{page_url}"'
+        )
+        html = re.sub(r'(<(?:html|section)\b[^>]*\blang=")en"', rf'\g<1>{language}"', html)
         badge = BADGE_LOCALE[language]
         html = html.replace(
             "/brand/download-on-the-app-store.svg", f"/brand/localized/{badge}-app.svg"

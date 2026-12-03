@@ -154,6 +154,7 @@
   background-repeat: no-repeat;
   background-position: var(--print-x) .347222%;
 }
+html[data-flight-pending] .gift-print { background-image: none; }
 .welcome-print { --print-x: .290698%; position: relative; }
 .welcome-print::after {
   content: "";

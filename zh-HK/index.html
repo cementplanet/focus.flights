@@ -5,8 +5,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>FocusFlight —— Focus Timer with 3D Flights</title>
+  <meta name="description" content="FocusFlight 是適用於 iPhone、iPad 和 Mac 的專注計時器。設定時間，展開一趟 3D 飛行，一邊聽環境聲，一邊專心做手頭上的事。">
+  <meta name="robots" content="max-image-preview:large">
   <meta property="og:title" content="FocusFlight —— Focus Timer with 3D Flights">
-  <link rel="alternate" hreflang="en" href="https://focusflight.club/en/">
+  <meta property="og:description" content="FocusFlight 是適用於 iPhone、iPad 和 Mac 的專注計時器。設定時間，展開一趟 3D 飛行，一邊聽環境聲，一邊專心做手頭上的事。">
+  <meta property="og:site_name" content="FocusFlight">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://focusflight.club/zh-HK/">
+  <meta property="og:image" content="https://focusflight.club/device-media/films/iphone.webp">
+  <link rel="alternate" hreflang="en" href="https://focusflight.club/">
   <link rel="alternate" hreflang="zh-CN" href="https://focusflight.club/zh-CN/">
   <link rel="alternate" hreflang="zh-TW" href="https://focusflight.club/zh-TW/">
   <link rel="alternate" hreflang="zh-HK" href="https://focusflight.club/zh-HK/">
@@ -49,7 +56,7 @@
       --header-height: 44px;
     }
 
-    html[data-flight-pending] body { visibility: hidden; }
+    html[data-flight-pending] .sky :is(.aircraft, .stars, .clouds) { visibility: hidden; }
 
     html, body {
       margin: 0;
@@ -328,6 +335,49 @@
       white-space: nowrap;
     }
 
+    .site-header-actions {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.35vw, 36px);
+    }
+
+    .site-language { position: relative; pointer-events: auto; }
+    .site-language summary {
+      cursor: pointer;
+      font: 550 14px/44px system-ui, sans-serif;
+    }
+
+    .site-language-options {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-start: calc(100% + 4px);
+      display: grid;
+      padding: 4px 12px;
+      border: 1px solid #45474b;
+      border-radius: 8px;
+      background: #17191c;
+      color: #fff;
+      text-shadow: none;
+      font: 14px/1.3 system-ui, sans-serif;
+      white-space: nowrap;
+    }
+
+    .site-language-options a {
+      display: grid;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: 4px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-language-options a:hover { text-decoration: underline; }
+    .site-language :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+    @media (max-height: 440px) {
+      .site-language-options { grid-template-columns: repeat(2, max-content); }
+    }
+
     .section-fade {
       position: fixed;
       inset: 0;
@@ -376,6 +426,8 @@
         justify-content: flex-end;
         gap: clamp(8px, 3vw, 14px);
       }
+
+      .site-header-actions { position: absolute; inset-inline-end: 0; inset-block-start: 0; }
     }
 
   </style>
@@ -386,9 +438,9 @@
   <script src="/button-motion.js?v=aqua-nav" type="module"></script>
   <link rel="stylesheet" href="/deep-focus.css?v=short-landscape">
   <link rel="stylesheet" href="/download.css?v=locales">
-  <link rel="stylesheet" href="/gift.css?v=locales">
+  <link rel="stylesheet" href="/gift.css?v=language-links">
   <link rel="stylesheet" href="/mobile.css" media="(max-width: 520px)">
-  <script src="/sky.js?v=black-week" type="module"></script>
+  <script src="/sky.js?v=language-links" type="module"></script>
   <script src="/showcase.js?v=locales" type="module"></script>
 </head>
 <body>
@@ -398,22 +450,35 @@
       <img src="/brand/app-icon-ios27.png" alt="" width="38" height="38">
       <span>FocusFlight</span>
     </a>
-    <nav class="sky-nav" aria-label="主導覽">
-      <svg class="sky-nav-surface aqua-button-surface" aria-hidden="true" focusable="false">
-        <rect class="aqua-contact-shadow" transform="translate(0 1.25)"/>
-        <rect class="aqua-face" stroke="#a9b3c3" stroke-width=".65"/>
-      </svg>
-      <a class="section-link" href="#showcase">飛行</a>
-      <a class="section-link gift-link" href="#gift">禮遇</a>
-      <a class="section-link" href="#runway">合作</a>
-      <a class="sky-get-app aqua-button" href="#download">
-        <svg class="aqua-button-surface" aria-hidden="true" focusable="false">
+    <div class="site-header-actions">
+      <nav class="sky-nav" aria-label="主導覽">
+        <svg class="sky-nav-surface aqua-button-surface" aria-hidden="true" focusable="false">
           <rect class="aqua-contact-shadow" transform="translate(0 1.25)"/>
           <rect class="aqua-face" stroke="#a9b3c3" stroke-width=".65"/>
         </svg>
-        立即下載
-      </a>
-    </nav>
+        <a class="section-link" href="#showcase">飛行</a>
+        <a class="section-link gift-link" href="#gift">禮遇</a>
+        <a class="section-link" href="#runway">合作</a>
+        <a class="sky-get-app aqua-button" href="#download">
+          <svg class="aqua-button-surface" aria-hidden="true" focusable="false">
+            <rect class="aqua-contact-shadow" transform="translate(0 1.25)"/>
+            <rect class="aqua-face" stroke="#a9b3c3" stroke-width=".65"/>
+          </svg>
+          立即下載
+        </a>
+      </nav>
+      <details class="site-language">
+        <summary>語言</summary>
+        <div class="site-language-options">
+          <a href="/" lang="en" hreflang="en">English</a>
+          <a href="/zh-CN/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+          <a href="/zh-TW/" lang="zh-TW" hreflang="zh-TW">繁體中文（台灣）</a>
+          <a href="/zh-HK/" lang="zh-HK" hreflang="zh-HK">繁體中文（香港）</a>
+          <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+          <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
+        </div>
+      </details>
+    </div>
   </header>
   <main class="flight-sequence" id="flight-sequence" tabindex="-1" aria-label="FocusFlight">
     <div class="sky" id="flight">
