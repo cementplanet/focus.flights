@@ -648,7 +648,7 @@ for (const type of ["touchend", "touchcancel"]) {
 window.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
   if (event.target.closest?.("input, textarea, select, [contenteditable=true]")) return;
-  const space = event.key === " " && !event.target.closest?.("a, button, input, summary");
+  const space = event.key === " " && !event.target.closest?.("a, button, input");
   if (event.shiftKey && !space) return;
   const down = event.key === "PageDown" || event.key === "ArrowDown" || (space && !event.shiftKey);
   const up = event.key === "PageUp" || event.key === "ArrowUp" || (space && event.shiftKey);

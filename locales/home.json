@@ -1,7 +1,6 @@
 {
   "zh-CN": {
     "description": "FocusFlight 是适用于 iPhone、iPad 和 Mac 的专注计时器。设定专注时长，开启一趟 3D 飞行，搭配环境音专注到降落。",
-    "language-label": "语言",
     "flight-nav": "飞行",
     "gift-nav": "福利",
     "affiliate-nav": "合作",
@@ -82,7 +81,6 @@
   },
   "zh-TW": {
     "description": "FocusFlight 是適用於 iPhone、iPad 和 Mac 的專注計時器。設定專注時間，展開一趟 3D 飛行，在環境音中專注到降落。",
-    "language-label": "語言",
     "flight-nav": "飛行",
     "gift-nav": "禮遇",
     "affiliate-nav": "合作",
@@ -163,7 +161,6 @@
   },
   "zh-HK": {
     "description": "FocusFlight 是適用於 iPhone、iPad 和 Mac 的專注計時器。設定時間，展開一趟 3D 飛行，一邊聽環境聲，一邊專心做手頭上的事。",
-    "language-label": "語言",
     "flight-nav": "飛行",
     "gift-nav": "禮遇",
     "affiliate-nav": "合作",
@@ -244,7 +241,6 @@
   },
   "ja": {
     "description": "FocusFlightはiPhone、iPad、Macで使える集中タイマーです。集中したい時間を設定して3Dフライトに出発し、環境音を聴きながら着陸まで集中できます。",
-    "language-label": "言語",
     "flight-nav": "フライト",
     "gift-nav": "特典",
     "affiliate-nav": "パートナー",
@@ -325,7 +321,6 @@
   },
   "ko": {
     "description": "FocusFlight는 iPhone, iPad, Mac에서 사용하는 집중 타이머입니다. 집중 시간을 설정하고 3D 비행을 시작해, 착륙할 때까지 배경음을 들으며 집중하세요.",
-    "language-label": "언어",
     "flight-nav": "비행",
     "gift-nav": "혜택",
     "affiliate-nav": "파트너십",

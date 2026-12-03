@@ -27,6 +27,7 @@ def render_home(source, language, copy):
         html,
     )
     html = SITE_NAME.sub("", html)
+    html = html.replace('  <script src="/locales/preference.js"></script>\n', "")
     if copy:
         page_url = f"https://focusflight.club/{language}/"
         html = html.replace(
@@ -34,7 +35,7 @@ def render_home(source, language, copy):
         ).replace(
             'property="og:url" content="https://focusflight.club/"', f'property="og:url" content="{page_url}"'
         )
-        html = re.sub(r'(<(?:html|section)\b[^>]*\blang=")en"', rf'\g<1>{language}"', html)
+        html = html.replace(' lang="en"', f' lang="{language}"')
         badge = BADGE_LOCALE[language]
         html = html.replace(
             "/brand/download-on-the-app-store.svg", f"/brand/localized/{badge}-app.svg"
