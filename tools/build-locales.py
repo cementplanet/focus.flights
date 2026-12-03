@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TEXT = re.compile(r"<!--locale:([\w-]+)-->(.*?)<!--/locale-->", re.DOTALL)
 ATTRIBUTE = re.compile(r'([\w-]+)="([^"]*)" data-locale-\1="([\w-]+)"')
+SITE_NAME = re.compile(r'  <script type="application/ld\+json" id="site-name">.*?</script>\n', re.DOTALL)
 BADGE_LOCALE = {
     "zh-CN": "zh-Hans",
     "zh-TW": "zh-Hant",
@@ -27,9 +28,10 @@ def render_home(source, language, copy):
     )
     html = html.replace(' lang="en"', f' lang="{language}"')
     html = html.replace(
-        'rel="canonical" href="https://focus.flights/"',
-        f'rel="canonical" href="https://focus.flights/{language}/"',
+        'rel="canonical" href="https://focusflight.club/"',
+        f'rel="canonical" href="https://focusflight.club/{language}/"',
     )
+    html = SITE_NAME.sub("", html)
     html = html.replace('  <script src="/locales/preference.js"></script>\n', "")
     if copy:
         badge = BADGE_LOCALE[language]
