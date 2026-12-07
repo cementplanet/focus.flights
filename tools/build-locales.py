@@ -43,9 +43,9 @@ def render_home(source, language, copy):
             "/brand/download-on-the-mac-app-store.svg", f"/brand/localized/{badge}-mac-app.svg"
         )
         html = html.replace(
-            "/gift/studio-portrait.webp?v=black-week", f"/gift/localized/{language}-portrait.webp?v=black-week"
+            "/gift/studio-portrait.webp?v=hidden-black-week", f"/gift/localized/{language}-portrait.webp"
         ).replace(
-            "/gift/studio.webp?v=black-week", f"/gift/localized/{language}-wide.webp?v=black-week"
+            "/gift/studio.webp?v=hidden-black-week", f"/gift/localized/{language}-wide.webp"
         )
         art = f"/gift/localized/{language}.webp"
         html = html.replace(
