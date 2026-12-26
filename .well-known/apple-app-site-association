@@ -26,6 +26,10 @@
                         "comment": "Matches any URL with a path that starts with /start-journey/."
                     },
                     {
+                        "/": "/annualreport2026",
+                        "comment": "Opens the 2026 annual flight report."
+                    },
+                    {
                         "/": "/privacy/*",
                         "exclude": true,
                         "comment": "Matches any URL with a path that starts with /privacy and instructs the system not to open it as a universal link."
