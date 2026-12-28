@@ -1,7 +1,7 @@
 import { prepareCopy } from "./motion-copy.js?v=locales";
 import { setupDeviceLiquid } from "./device-liquid.js?v=dark-mode";
-import { setupDevicePlayback } from "./device-playback.js?v=locales";
-import { setupDeviceOrbit } from "./device-orbit.js?v=frame-handoff";
+import { setupDevicePlayback } from "./device-playback.js?v=versioned-films";
+import { setupDeviceOrbit } from "./device-orbit.js?v=versioned-films";
 
 const section = document.querySelector(".showcase");
 const copy = section.querySelector(".showcase-copy");

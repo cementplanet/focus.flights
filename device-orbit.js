@@ -59,10 +59,11 @@ export function setupDeviceOrbit(stage, buttons, reducedMotion) {
   function loadPosters() {
     entryObserver.disconnect();
     handoffObserver.disconnect();
+    const version = stage.dataset.filmVersion;
     for (const { poster, blurred, base } of posters) {
-      poster.srcset = `${base}.webp 1920w, ${base}-4k.webp 3840w`;
-      poster.src = `${base}.webp`;
-      blurred.src = `${base}-blur.webp`;
+      poster.srcset = `${base}.webp?v=${version} 1920w, ${base}-4k.webp?v=${version} 3840w`;
+      poster.src = `${base}.webp?v=${version}`;
+      blurred.src = `${base}-blur.webp?v=${version}`;
     }
   }
   const entryObserver = new IntersectionObserver(([entry]) => {
